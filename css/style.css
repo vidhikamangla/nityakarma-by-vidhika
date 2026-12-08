@@ -1,0 +1,109 @@
+/* ===== 1. COLOUR PALETTE =====
+   Variables: define a colour once, use it everywhere with var(--name).
+   Change one line here and the whole site changes. */
+:root {
+  --bg: #fff1f4;
+  /* page background (blush pink) */
+  --card: #ffffff;
+  /* card background */
+  --ink: #2a1530;
+  /* main text (deep plum) */
+  --muted: #7a6380;
+  /* softer text */
+  --accent: #ff5d73;
+  /* highlight colour (coral) */
+  --soft: #ffd9e3;
+  /* light accent for borders */
+}
+
+/* ===== 2. BASICS ===== */
+* {
+  box-sizing: border-box;
+  /* width includes padding, which makes sizes predictable */
+}
+
+body {
+  margin: 0;
+  /* remove the browser's default gap */
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Fredoka", sans-serif;
+  /* sans-serif = backup if the font fails */
+  line-height: 1.6;
+  /* space between lines */
+}
+
+/* ===== 3. HEADER ===== */
+header {
+  text-align: center;
+  padding: 48px 16px 24px;
+  /* top, left/right, bottom */
+}
+
+h1 {
+  font-size: 56px;
+  margin: 0;
+  color: var(--accent);
+}
+
+header p {
+  /* only <p> tags INSIDE the header */
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ===== 4. LAYOUT: cards in a grid ===== */
+main {
+  display: grid;
+  /* turns on grid layout */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  /* as many 300px+ columns as fit; 1 on a phone */
+  gap: 24px;
+  /* space between cards */
+  max-width: 1100px;
+  margin: 0 auto;
+  /* "auto" left and right = centred */
+  padding: 16px;
+}
+
+/* ===== 5. CARDS ===== */
+section {
+  background: var(--card);
+  border: 2px solid var(--soft);
+  border-radius: 24px;
+  /* rounded corners */
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(196, 5, 249, 0.08);
+  /* x y blur colour (8% plum) */
+  transition: transform 0.25s, box-shadow 0.25s;
+  /* ANIMATE these two when they change */
+}
+
+section:hover {
+  /* :hover = while the mouse is over it */
+  transform: translateY(-6px) rotate(-3deg);
+  /* lift the card 6px up */
+  box-shadow: 0 16px 32px rgba(42, 21, 48, 0.14);
+  /* transition: transform 0.25s, box-shadow 0.25s; */
+  /* ANIMATE these two when they change */
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+strong {
+  color: var(--accent);
+}
